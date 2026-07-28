@@ -9,7 +9,7 @@ before you start.
 
 > "Settling a private-market trade takes days and involves four third parties. Money leaves the
 > buyer up front, and the issuing company can kill the deal after that — it has a right of first
-> refusal. So you can't wrap this in a transaction, and you can't roll back. You compensate."
+> refusal. So you can't wrap this in a transaction, and you can't roll back. You revert."
 
 Point at the three panels: trades on the left, the double-entry journal in the middle, five
 invariants on the right.
@@ -93,14 +93,14 @@ Reads a step log, returns what to do next. No Ecto, no Oban, no clock. Show
 `test/denouement/saga_test.exs` — `use ExUnit.Case`, ten tests covering every unwind path, 0.02
 seconds, no database.
 
-Then the pivot point: `compensable?/0` is false past `NotifyTransferAgent`, because the cap table
+Then the pivot point: `revertible?/0` is false past `NotifyTransferAgent`, because the cap table
 has already been amended at a third party. Those failures go to `requires_intervention`, not to a
 fake unwind.
 
 **3. `lib/denouement/steps/escrow_funds.ex`**
 
-`execute/1` and `compensate/1` adjacent, written together. Then contrast with
-`execute_rofr_waiver.ex`, whose compensation is deliberately nothing and says so — at runtime a
+`commit/1` and `revert/1` adjacent, written together. Then contrast with
+`execute_rofr_waiver.ex`, whose revert is deliberately nothing and says so — at runtime a
 no-op you meant and an undo you forgot are indistinguishable.
 
 Mention the rounding rule in `trade.ex`: `gross` and `fee` round to cents, the seller's leg is
@@ -118,7 +118,7 @@ escrow to −3750.00.
 
 ## Volunteer the flaws before they're asked for
 
-1. **`compensate/1` isn't idempotent.** A compensation crashing mid-flight could double-release
+1. **`revert/1` isn't idempotent.** A revert crashing mid-flight could double-release
    escrow. Same key mechanism fixes it; the design supports it, the code doesn't do it yet.
 2. **The invariant panel does `SELECT sum()` on every broadcast.** Fine at twenty trades, hopeless
    at twenty thousand. Real answer: incrementally maintained balances plus periodic reconciliation.
@@ -139,5 +139,5 @@ Postgres, and once it is, `advance/1` gets to be pure.
 escrow. Each step sets its own `max_attempts`.
 
 **"What if the process dies between the ledger write and the step log write?"** The retry
-re-executes the step, the bank returns the same reference for the same key, and the unique index
+reruns the step, the bank returns the same reference for the same key, and the unique index
 absorbs the second entry. That path is exercised by `Kill worker mid-step`.

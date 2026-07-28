@@ -2,7 +2,7 @@ defmodule Denouement.Step do
   @moduledoc """
   The contract every saga step implements.
 
-  `execute/1` and `compensate/1` live next to each other in every step module
+  `commit/1` and `revert/1` live next to each other in every step module
   and are written at the same sitting. An undo bolted on after an incident is a
   different, and worse, artifact than one designed alongside the do.
   """
@@ -10,14 +10,14 @@ defmodule Denouement.Step do
   alias Denouement.{Ledger, Trade}
 
   @doc "Performs the step's outward effect, then posts its ledger entry, if any."
-  @callback execute(Trade.t()) :: :ok | {:error, term}
+  @callback commit(Trade.t()) :: :ok | {:error, term}
 
   @doc """
   Reverses it. Every step defines one, including the steps whose reversal is
   nothing at all — an intentional no-op and a forgotten undo look identical at
   runtime and completely different in review.
   """
-  @callback compensate(Trade.t()) :: :ok | {:error, term}
+  @callback revert(Trade.t()) :: :ok | {:error, term}
 
   @doc """
   Whether this step can be undone at all.
@@ -25,7 +25,7 @@ defmodule Denouement.Step do
   False past the saga's pivot point, where a third party has already acted on
   our instruction and no amount of local bookkeeping takes it back.
   """
-  @callback compensable?() :: boolean
+  @callback revertible?() :: boolean
 
   @doc "The signed legs this step posts. Empty for steps that only coordinate."
   @callback legs(Trade.t()) :: [Ledger.leg()]

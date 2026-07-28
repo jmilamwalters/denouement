@@ -34,13 +34,13 @@ defmodule Denouement.IdempotencyTest do
 
   describe "key construction" do
     test "the stable key does not change between attempts" do
-      assert Idempotency.build_stable_key(7, "escrow_funds", :execute) ==
-               Idempotency.build_stable_key(7, "escrow_funds", :execute)
+      assert Idempotency.build_stable_key(7, "escrow_funds", :commit) ==
+               Idempotency.build_stable_key(7, "escrow_funds", :commit)
     end
 
     test "the unsafe key changes on every attempt, which is the whole bug" do
-      refute Idempotency.build_unsafe_key(7, "escrow_funds", :execute, 1) ==
-               Idempotency.build_unsafe_key(7, "escrow_funds", :execute, 2)
+      refute Idempotency.build_unsafe_key(7, "escrow_funds", :commit, 1) ==
+               Idempotency.build_unsafe_key(7, "escrow_funds", :commit, 2)
     end
   end
 

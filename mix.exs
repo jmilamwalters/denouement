@@ -57,6 +57,7 @@ defmodule Denouement.MixProject do
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:oban, "~> 2.19"},
+      {:oban_web, "~> 2.12"},
       {:decimal, "~> 2.3"},
       {:stream_data, "~> 1.2", only: :test}
     ]

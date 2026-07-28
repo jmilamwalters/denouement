@@ -24,11 +24,11 @@ defmodule Denouement.SagaTest do
     end
   end
 
-  describe "unwinding a compensable failure" do
+  describe "unwinding a revertible failure" do
     test "undoes the last successful step first, not the one that failed" do
       log = [ok("escrow_funds"), ok("execute_documents"), failed("execute_rofr_waiver")]
 
-      assert {:compensate, "execute_documents"} = advance(log)
+      assert {:revert, "execute_documents"} = advance(log)
     end
 
     test "walks backwards through the steps that succeeded" do
@@ -39,7 +39,7 @@ defmodule Denouement.SagaTest do
         undone("execute_documents")
       ]
 
-      assert {:compensate, "escrow_funds"} = advance(log)
+      assert {:revert, "escrow_funds"} = advance(log)
     end
 
     test "lands on refunded once the unwind reaches the beginning" do
@@ -62,7 +62,7 @@ defmodule Denouement.SagaTest do
         failed("notify_transfer_agent")
       ]
 
-      assert {:compensate, "execute_rofr_waiver"} = advance(log)
+      assert {:revert, "execute_rofr_waiver"} = advance(log)
     end
   end
 
@@ -86,13 +86,13 @@ defmodule Denouement.SagaTest do
     end
   end
 
-  describe "a compensation that itself fails" do
+  describe "a revert that itself fails" do
     test "is parked, because retrying an unwind into a worse state helps nobody" do
       log = [
         ok("escrow_funds"),
         ok("execute_documents"),
         failed("execute_rofr_waiver"),
-        %{step: "execute_documents", direction: :compensate, result: :error}
+        %{step: "execute_documents", direction: :revert, result: :error}
       ]
 
       assert {:done, :requires_intervention} = advance(log)
@@ -103,7 +103,7 @@ defmodule Denouement.SagaTest do
 
   defp all_steps, do: Denouement.Steps.order()
 
-  defp ok(step), do: %{step: step, direction: :execute, result: :ok}
-  defp failed(step), do: %{step: step, direction: :execute, result: :error}
-  defp undone(step), do: %{step: step, direction: :compensate, result: :ok}
+  defp ok(step), do: %{step: step, direction: :commit, result: :ok}
+  defp failed(step), do: %{step: step, direction: :commit, result: :error}
+  defp undone(step), do: %{step: step, direction: :revert, result: :ok}
 end

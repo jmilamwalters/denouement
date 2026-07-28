@@ -69,7 +69,7 @@ defmodule Denouement.LedgerTest do
     %{
       trade_id: trade.id,
       step: "escrow_funds",
-      direction: :execute,
+      direction: :commit,
       idempotency_key: key,
       memo: "test",
       legs: legs

@@ -42,7 +42,7 @@ defmodule Denouement.Demo do
   defp completed?(%Trade{step_log: log}, step) do
     Enum.any?(
       log,
-      &(&1["step"] == step and &1["direction"] == "execute" and &1["result"] == "ok")
+      &(&1["step"] == step and &1["direction"] == "commit" and &1["result"] == "ok")
     )
   end
 
@@ -68,8 +68,8 @@ defmodule Denouement.Demo do
     |> List.last()
     |> case do
       nil -> :nothing_to_replay
-      %{"step" => step, "direction" => "execute"} -> Steps.module(step).execute(trade)
-      %{"step" => step, "direction" => "compensate"} -> Steps.module(step).compensate(trade)
+      %{"step" => step, "direction" => "commit"} -> Steps.module(step).commit(trade)
+      %{"step" => step, "direction" => "revert"} -> Steps.module(step).revert(trade)
     end
   end
 end

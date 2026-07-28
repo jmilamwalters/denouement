@@ -14,8 +14,8 @@ defmodule Denouement.Steps.ExecuteRofrWaiver do
   @step "execute_rofr_waiver"
 
   @impl true
-  def execute(%Trade{} = trade) do
-    key = Idempotency.build_stable_key(trade.id, @step, :execute)
+  def commit(%Trade{} = trade) do
+    key = Idempotency.build_stable_key(trade.id, @step, :commit)
 
     with {:ok, _waiver} <-
            ExternalService.call(:issuer, key, trade.id, :rofr_rejection, :rofr_exercised),
@@ -31,10 +31,10 @@ defmodule Denouement.Steps.ExecuteRofrWaiver do
   was forgotten. At runtime those two look identical.
   """
   @impl true
-  def compensate(%Trade{}), do: :ok
+  def revert(%Trade{}), do: :ok
 
   @impl true
-  def compensable?, do: true
+  def revertible?, do: true
 
   @doc "A company that has exercised its right of first refusal will say so again."
   @impl true

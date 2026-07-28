@@ -23,7 +23,7 @@ defmodule Denouement.InvariantsTest do
           fee_bps: 250
         }
         |> Trades.create!()
-        |> Trades.record_step("escrow_funds", :execute, :ok)
+        |> Trades.record_step("escrow_funds", :commit, :ok)
 
       {:ok, trade: trade}
     end
@@ -72,8 +72,8 @@ defmodule Denouement.InvariantsTest do
           fee_bps: 175
         }
         |> Trades.create!()
-        |> Trades.record_step("escrow_funds", :execute, :ok)
-        |> Trades.record_step("release_to_seller", :execute, :ok)
+        |> Trades.record_step("escrow_funds", :commit, :ok)
+        |> Trades.record_step("release_to_seller", :commit, :ok)
 
       {:ok, _} = Ledger.post(escrow_entry(trade, "escrow"))
       {:ok, _} = Ledger.post(release_entry(trade, "release"))
@@ -102,7 +102,7 @@ defmodule Denouement.InvariantsTest do
     %{
       trade_id: trade.id,
       step: step,
-      direction: :execute,
+      direction: :commit,
       idempotency_key: key,
       memo: step,
       legs: module.legs(trade)

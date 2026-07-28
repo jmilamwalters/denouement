@@ -14,15 +14,15 @@ defmodule Denouement.Steps.ReleaseToSeller do
   @step "release_to_seller"
 
   @impl true
-  def execute(%Trade{} = trade) do
-    key = Idempotency.key(trade.id, @step, :execute)
+  def commit(%Trade{} = trade) do
+    key = Idempotency.key(trade.id, @step, :commit)
 
     with {:ok, reference} <-
            ExternalService.call(:bank, key, trade.id, :release_failure, :bank_declined) do
       Ledger.post_once(%{
         trade_id: trade.id,
         step: @step,
-        direction: :execute,
+        direction: :commit,
         idempotency_key: key,
         memo: "Release to seller · #{reference}",
         legs: legs(trade)
@@ -31,10 +31,10 @@ defmodule Denouement.Steps.ReleaseToSeller do
   end
 
   @impl true
-  def compensate(%Trade{}), do: {:error, :not_compensable}
+  def revert(%Trade{}), do: {:error, :not_revertible}
 
   @impl true
-  def compensable?, do: false
+  def revertible?, do: false
 
   @impl true
   def max_attempts, do: 3

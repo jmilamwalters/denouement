@@ -3,7 +3,7 @@ defmodule DenouementWeb.Panels.TradeRail do
   One row per trade, six segments per row.
 
   Green fills left to right as the saga advances, the failed step turns red, and
-  compensation drains the row back to amber from the right. A trade nobody can
+  reverting drains the row back to amber from the right. A trade nobody can
   finish gets its own alarm state.
   """
 
@@ -43,7 +43,7 @@ defmodule DenouementWeb.Panels.TradeRail do
     attempts = Enum.filter(log, &(&1["step"] == step))
 
     cond do
-      Enum.any?(attempts, &(&1["direction"] == "compensate" and &1["result"] == "ok")) -> :unwound
+      Enum.any?(attempts, &(&1["direction"] == "revert" and &1["result"] == "ok")) -> :unwound
       Enum.any?(attempts, &(&1["result"] == "error")) -> :failed
       Enum.any?(attempts, &(&1["result"] == "ok")) -> :done
       true -> :untouched
@@ -63,7 +63,7 @@ defmodule DenouementWeb.Panels.TradeRail do
 
   defp status_class(:settled), do: "text-emerald-400"
   defp status_class(:refunded), do: "text-amber-400"
-  defp status_class(:compensating), do: "text-amber-400"
+  defp status_class(:reverting), do: "text-amber-400"
   defp status_class(:requires_intervention), do: "font-semibold text-orange-300"
   defp status_class(_status), do: "text-slate-400"
 end

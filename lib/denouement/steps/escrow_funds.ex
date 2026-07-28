@@ -13,27 +13,27 @@ defmodule Denouement.Steps.EscrowFunds do
   @step "escrow_funds"
 
   @impl true
-  def execute(%Trade{} = trade) do
-    key = Idempotency.key(trade.id, @step, :execute)
+  def commit(%Trade{} = trade) do
+    key = Idempotency.key(trade.id, @step, :commit)
 
     with {:ok, reference} <-
            ExternalService.call(:bank, key, trade.id, :bank_failure, :bank_declined) do
       Chaos.maybe_kill(trade.id)
-      post(trade, :execute, key, legs(trade), "Escrow funds · #{reference}")
+      post(trade, :commit, key, legs(trade), "Escrow funds · #{reference}")
     end
   end
 
   @impl true
-  def compensate(%Trade{} = trade) do
-    key = Idempotency.key(trade.id, @step, :compensate)
+  def revert(%Trade{} = trade) do
+    key = Idempotency.key(trade.id, @step, :revert)
 
     with {:ok, reference} <- ExternalService.call(:bank, key) do
-      post(trade, :compensate, key, Ledger.reverse(legs(trade)), "Refund buyer · #{reference}")
+      post(trade, :revert, key, Ledger.reverse(legs(trade)), "Refund buyer · #{reference}")
     end
   end
 
   @impl true
-  def compensable?, do: true
+  def revertible?, do: true
 
   @impl true
   def max_attempts, do: 3

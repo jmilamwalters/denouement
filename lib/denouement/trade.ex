@@ -12,7 +12,7 @@ defmodule Denouement.Trade do
 
   import Ecto.Changeset
 
-  @statuses [:pending, :in_flight, :compensating, :settled, :refunded, :requires_intervention]
+  @statuses [:pending, :in_flight, :reverting, :settled, :refunded, :requires_intervention]
   @terminal [:settled, :refunded, :requires_intervention]
 
   schema "trades" do

@@ -60,9 +60,9 @@ defmodule Denouement.Invariants.Reconciliation do
     end)
   end
 
-  # A compensation posts the reverse of what its step posted.
-  defp signed("execute", amount), do: amount
-  defp signed("compensate", amount), do: Decimal.negate(amount)
+  # A revert posts the reverse of what its step posted.
+  defp signed("commit", amount), do: amount
+  defp signed("revert", amount), do: Decimal.negate(amount)
 
   defp actual_by_trade do
     Repo.all(

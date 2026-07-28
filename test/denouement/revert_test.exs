@@ -1,4 +1,4 @@
-defmodule Denouement.CompensationTest do
+defmodule Denouement.RevertTest do
   @moduledoc """
   The saga run end to end against a real database and a real job queue, with a
   failure forced at each step in turn.
@@ -18,14 +18,14 @@ defmodule Denouement.CompensationTest do
     :ok
   end
 
-  @compensable [
+  @revertible [
     {"escrow_funds", :bank_failure},
     {"execute_documents", :esign_failure},
     {"execute_rofr_waiver", :rofr_rejection},
     {"notify_transfer_agent", :transfer_agent_timeout}
   ]
 
-  for {step, fault} <- @compensable do
+  for {step, fault} <- @revertible do
     test "a failure at #{step} unwinds to refunded and leaves the buyer whole" do
       trade = settle_with_fault(unquote(fault))
 
@@ -42,7 +42,7 @@ defmodule Denouement.CompensationTest do
     parked = Trades.get!(trade.id)
 
     assert parked.status == :requires_intervention
-    refute Enum.any?(parked.step_log, &(&1["direction"] == "compensate"))
+    refute Enum.any?(parked.step_log, &(&1["direction"] == "revert"))
 
     assert Decimal.equal?(postings_for(trade, "escrow"), Trade.gross(trade)),
            "the money is still sitting in escrow, which is what the human is for"

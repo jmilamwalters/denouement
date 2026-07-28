@@ -6,7 +6,7 @@ Settling a trade in a private company is not a database transaction. Money leave
 documents get signed, the issuing company waives its right of first refusal, a transfer agent
 amends the cap table, escrow releases to the seller. That takes days and involves third parties
 nobody controls. You cannot hold a Postgres transaction open across it, so when a step fails you
-cannot roll back — the money has already moved. You run compensating actions in reverse instead.
+cannot roll back — the money has already moved. You revert instead, in reverse order.
 
 That pattern is a **saga**. This repository implements one, and spends most of its effort on the
 part that matters more: the instrumentation that proves the saga stayed correct.
@@ -49,12 +49,12 @@ index over `idempotency_key` so exactly-once survives application bugs. The chec
 code you can read, and in the database, where it holds even when the code is wrong.
 
 **[`Denouement.Saga.advance/1`](lib/denouement/saga.ex)** — the pure state machine. Takes a
-`%Saga.State{}` and returns `{:continue, step}` / `{:compensate, step}` / `{:done, terminal}`. No
+`%Saga.State{}` and returns `{:continue, step}` / `{:revert, step}` / `{:done, terminal}`. No
 Ecto, no Oban, no I/O, no clock. Every failure and unwind path is tested in
 [`saga_test.exs`](test/denouement/saga_test.exs) with `use ExUnit.Case` and nothing else.
 
 **[`Denouement.Steps.EscrowFunds`](lib/denouement/steps/escrow_funds.ex)** — symmetric do and undo,
-in one file, written at the same sitting. Every step also declares `compensable?/0`, and the one
+in one file, written at the same sitting. Every step also declares `revertible?/0`, and the one
 step whose reversal is genuinely nothing
 ([`ExecuteRofrWaiver`](lib/denouement/steps/execute_rofr_waiver.ex)) says so out loud — a
 deliberate no-op and a forgotten undo look identical at runtime and completely different in review.
@@ -71,8 +71,8 @@ counterexample: [`priv/artifacts/property-counterexample.txt`](priv/artifacts/pr
 Sagas have a point of no return, and most implementations pretend otherwise.
 
 After `NotifyTransferAgent` succeeds the cap table has been amended at a third party. Steps before
-it are `compensable?() == true`, and a failure unwinds cleanly to `:refunded`. Steps after it are
-`compensable?() == false`, and a failure routes to `:requires_intervention`, which parks the trade
+it are `revertible?() == true`, and a failure unwinds cleanly to `:refunded`. Steps after it are
+`revertible?() == false`, and a failure routes to `:requires_intervention`, which parks the trade
 and raises it for a human. Pretending a released escrow can be un-released is a lie the type
 system would happily let you tell.
 
@@ -142,7 +142,7 @@ Denouement.Invariants.check_all()
 One route, `/`. Three panels and a chaos toolbar, function components throughout, styled with
 Tailwind utility classes only.
 
-- **Left** — trades, six segments each. Green fills forward, the failed step goes red, compensation
+- **Left** — trades, six segments each. Green fills forward, the failed step goes red, reverting
   drains the row back to amber, and `:requires_intervention` gets its own alarm state.
 - **Centre** — the live double-entry journal, every leg.
 - **Right** — the five invariants, legible from across a room. A violation names the invariant, the
@@ -180,9 +180,9 @@ the retry re-posts under the same key and the unique index absorbs it.
 
 ## Flaws I would fix next
 
-1. **`compensate/1` is not itself idempotent.** A compensation that crashes mid-flight could
+1. **`revert/1` is not itself idempotent.** A revert that crashes mid-flight could
    double-release escrow. The fix is the same idempotency key mechanism already applied to the
-   execute direction — the design supports it, the implementation does not yet do it.
+   commit direction — the design supports it, the implementation does not yet do it.
 
 2. **The invariant panel recomputes with `SELECT sum()` on every broadcast.** Fine at twenty
    trades, catastrophic at twenty thousand. The real answer is incrementally maintained balances

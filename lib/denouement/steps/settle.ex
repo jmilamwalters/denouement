@@ -11,13 +11,13 @@ defmodule Denouement.Steps.Settle do
   alias Denouement.Trade
 
   @impl true
-  def execute(%Trade{}), do: :ok
+  def commit(%Trade{}), do: :ok
 
   @impl true
-  def compensate(%Trade{}), do: {:error, :not_compensable}
+  def revert(%Trade{}), do: {:error, :not_revertible}
 
   @impl true
-  def compensable?, do: false
+  def revertible?, do: false
 
   @impl true
   def max_attempts, do: 1

@@ -14,8 +14,8 @@ defmodule Denouement.Steps.NotifyTransferAgent do
   @step "notify_transfer_agent"
 
   @impl true
-  def execute(%Trade{} = trade) do
-    key = Idempotency.build_stable_key(trade.id, @step, :execute)
+  def commit(%Trade{} = trade) do
+    key = Idempotency.build_stable_key(trade.id, @step, :commit)
 
     with {:ok, _filing} <-
            ExternalService.call(:transfer_agent, key, trade.id, :transfer_agent_timeout, :timeout),
@@ -23,14 +23,14 @@ defmodule Denouement.Steps.NotifyTransferAgent do
   end
 
   @impl true
-  def compensate(%Trade{} = trade) do
-    key = Idempotency.build_stable_key(trade.id, @step, :compensate)
+  def revert(%Trade{} = trade) do
+    key = Idempotency.build_stable_key(trade.id, @step, :revert)
 
     with {:ok, _reversal} <- ExternalService.call(:transfer_agent, key), do: :ok
   end
 
   @impl true
-  def compensable?, do: true
+  def revertible?, do: true
 
   @impl true
   def max_attempts, do: 3

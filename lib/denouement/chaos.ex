@@ -28,7 +28,7 @@ defmodule Denouement.Chaos do
 
   @doc """
   Arms a fault that keeps firing until disarmed, so Oban exhausts its retries
-  and the saga compensates. This is `transfer_agent_timeout` and `rofr_rejection`:
+  and the saga reverts. This is `transfer_agent_timeout` and `rofr_rejection`:
   the point is that the trade genuinely fails.
   """
   def arm(fault, trade_id) do

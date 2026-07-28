@@ -28,8 +28,8 @@ defmodule Denouement.Saga.Worker do
     trade = Trades.get!(trade_id)
 
     case Saga.advance(State.from_trade(trade)) do
-      {:continue, step} -> run(trade, step, :execute, job)
-      {:compensate, step} -> run(trade, step, :compensate, job)
+      {:continue, step} -> run(trade, step, :commit, job)
+      {:revert, step} -> run(trade, step, :revert, job)
       {:done, terminal} -> finish(trade, terminal)
     end
   end
@@ -44,8 +44,8 @@ defmodule Denouement.Saga.Worker do
     end
   end
 
-  defp invoke(module, :execute, trade), do: module.execute(trade)
-  defp invoke(module, :compensate, trade), do: module.compensate(trade)
+  defp invoke(module, :commit, trade), do: module.commit(trade)
+  defp invoke(module, :revert, trade), do: module.revert(trade)
 
   # Under the step's own attempt ceiling a failure is noise, not news. Nothing
   # reaches the step log, so the saga never sees it and never unwinds a trade
@@ -73,8 +73,8 @@ defmodule Denouement.Saga.Worker do
     :ok
   end
 
-  defp status_during(:execute), do: :in_flight
-  defp status_during(:compensate), do: :compensating
+  defp status_during(:commit), do: :in_flight
+  defp status_during(:revert), do: :reverting
 
   defp announce, do: Events.broadcast(:trades_changed)
 end

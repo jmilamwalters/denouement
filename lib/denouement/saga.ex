@@ -13,19 +13,19 @@ defmodule Denouement.Saga do
 
   @type action ::
           {:continue, String.t()}
-          | {:compensate, String.t()}
+          | {:revert, String.t()}
           | {:done, :settled | :refunded | :requires_intervention}
 
   @doc """
   Decides the next action from what has already happened.
 
-  A failed compensation is the one case with nowhere left to go: the unwind
+  A failed revert is the one case with nowhere left to go: the unwind
   itself broke, so the trade is parked for a human rather than retried into a
   worse state.
   """
   @spec advance(State.t()) :: action
   def advance(%State{log: log}) do
-    case {failed(log, :compensate), failed(log, :execute)} do
+    case {failed(log, :revert), failed(log, :commit)} do
       {nil, nil} -> forward(log)
       {nil, step} -> unwind(step, log)
       {_broken_unwind, _} -> {:done, :requires_intervention}
@@ -33,7 +33,7 @@ defmodule Denouement.Saga do
   end
 
   defp forward(log) do
-    done = completed(log, :execute)
+    done = completed(log, :commit)
 
     case Enum.find(Steps.order(), &(&1 not in done)) do
       nil -> {:done, :settled}
@@ -44,8 +44,8 @@ defmodule Denouement.Saga do
   # Past the pivot point a third party has already acted on our instruction, so
   # there is no unwind to run. Park the trade and raise it for a human.
   defp unwind(failed_step, log) do
-    if Steps.module(failed_step).compensable?() do
-      compensate_next(log)
+    if Steps.module(failed_step).revertible?() do
+      revert_next(log)
     else
       {:done, :requires_intervention}
     end
@@ -53,16 +53,16 @@ defmodule Denouement.Saga do
 
   # Only steps that succeeded have anything to undo, and they are undone in the
   # reverse of the order they ran.
-  defp compensate_next(log) do
-    undone = completed(log, :compensate)
+  defp revert_next(log) do
+    undone = completed(log, :revert)
 
     log
-    |> completed(:execute)
+    |> completed(:commit)
     |> Enum.reverse()
     |> Enum.find(&(&1 not in undone))
     |> case do
       nil -> {:done, :refunded}
-      step -> {:compensate, step}
+      step -> {:revert, step}
     end
   end
 

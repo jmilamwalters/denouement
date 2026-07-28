@@ -39,8 +39,8 @@ defmodule DenouementWeb.Panels.Journal do
     """
   end
 
-  defp direction_class(:execute), do: "shrink-0 text-slate-500"
-  defp direction_class(:compensate), do: "shrink-0 text-amber-400"
+  defp direction_class(:commit), do: "shrink-0 text-slate-500"
+  defp direction_class(:revert), do: "shrink-0 text-amber-400"
 
   defp amount_class(amount) do
     if Decimal.negative?(amount), do: "text-sky-300", else: "text-emerald-300"

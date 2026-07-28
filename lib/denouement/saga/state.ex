@@ -15,7 +15,7 @@ defmodule Denouement.Saga.State do
 
   @type attempt :: %{
           step: String.t(),
-          direction: :execute | :compensate,
+          direction: :commit | :revert,
           result: :ok | :error
         }
 

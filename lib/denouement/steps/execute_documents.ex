@@ -8,11 +8,11 @@ defmodule Denouement.Steps.ExecuteDocuments do
   @step "execute_documents"
 
   @impl true
-  def execute(%Trade{} = trade) do
+  def commit(%Trade{} = trade) do
     with {:ok, _envelope} <-
            ExternalService.call(
              :esign,
-             key(trade, :execute),
+             key(trade, :commit),
              trade.id,
              :esign_failure,
              :envelope_rejected
@@ -21,12 +21,12 @@ defmodule Denouement.Steps.ExecuteDocuments do
   end
 
   @impl true
-  def compensate(%Trade{} = trade) do
-    with {:ok, _envelope} <- ExternalService.call(:esign, key(trade, :compensate)), do: :ok
+  def revert(%Trade{} = trade) do
+    with {:ok, _envelope} <- ExternalService.call(:esign, key(trade, :revert)), do: :ok
   end
 
   @impl true
-  def compensable?, do: true
+  def revertible?, do: true
 
   @impl true
   def max_attempts, do: 3

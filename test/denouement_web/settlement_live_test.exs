@@ -61,7 +61,7 @@ defmodule DenouementWeb.SettlementLiveTest do
     html = render(view)
 
     assert html =~ "floor", "an account has been driven through its floor"
-    assert html =~ "execute entries for", "one step has two entries where it should have one"
+    assert html =~ "commit entries for", "one step has two entries where it should have one"
     assert html =~ "posted", "the trade no longer matches what its step log implies"
 
     assert green_count(view) == 2,

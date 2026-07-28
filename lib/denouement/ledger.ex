@@ -20,7 +20,7 @@ defmodule Denouement.Ledger do
   @type entry :: %{
           trade_id: integer,
           step: String.t(),
-          direction: :execute | :compensate,
+          direction: :commit | :revert,
           idempotency_key: String.t(),
           memo: String.t(),
           legs: [leg]

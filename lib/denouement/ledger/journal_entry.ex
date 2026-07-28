@@ -13,7 +13,7 @@ defmodule Denouement.Ledger.JournalEntry do
   schema "journal_entries" do
     field :trade_id, :id
     field :step, :string
-    field :direction, Ecto.Enum, values: [:execute, :compensate]
+    field :direction, Ecto.Enum, values: [:commit, :revert]
     field :idempotency_key, :string
     field :memo, :string
 
