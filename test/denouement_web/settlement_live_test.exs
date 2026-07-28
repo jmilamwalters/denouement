@@ -29,7 +29,7 @@ defmodule DenouementWeb.SettlementLiveTest do
   test "queued trades settle under a ROFR rejection with every invariant green", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
-    render_click(view, "queue_trades")
+    render_click(view, "queue_trades", %{"count" => "20"})
     render_click(view, "rofr_rejection")
     drain()
 
@@ -52,7 +52,7 @@ defmodule DenouementWeb.SettlementLiveTest do
   test "with the guard off, a redelivered webhook reddens I3, I4 and I5 only", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
-    render_click(view, "queue_trades")
+    render_click(view, "queue_trades", %{"count" => "1"})
     drain()
 
     render_click(view, "toggle_guard")
