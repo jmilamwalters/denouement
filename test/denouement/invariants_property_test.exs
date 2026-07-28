@@ -15,9 +15,13 @@ defmodule Denouement.InvariantsPropertyTest do
   use Denouement.DataCase, async: false
   use ExUnitProperties
 
-  alias Denouement.Ledger.{JournalEntry, Posting}
+  alias Denouement.Chaos
+  alias Denouement.Invariants
+  alias Denouement.Ledger.JournalEntry
+  alias Denouement.Ledger.Posting
   alias Denouement.Saga.Worker
-  alias Denouement.{Chaos, Invariants, Trade, Trades}
+  alias Denouement.Trade
+  alias Denouement.Trades
 
   @faults [
     :kill_worker_mid_step,

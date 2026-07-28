@@ -9,7 +9,9 @@ defmodule Denouement.Steps.ExecuteRofrWaiver do
 
   @behaviour Denouement.Step
 
-  alias Denouement.{ExternalService, Idempotency, Trade}
+  alias Denouement.ExternalService
+  alias Denouement.Idempotency
+  alias Denouement.Trade
 
   @step "execute_rofr_waiver"
 

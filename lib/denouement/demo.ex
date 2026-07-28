@@ -4,7 +4,9 @@ defmodule Denouement.Demo do
   """
 
   alias Denouement.Saga.Worker
-  alias Denouement.{Steps, Trade, Trades}
+  alias Denouement.Steps
+  alias Denouement.Trade
+  alias Denouement.Trades
 
   @companies ~w(Northwind Initech Umbrella Cyberdyne Soylent Tyrell Wayne Stark)
 

@@ -7,7 +7,8 @@ defmodule Denouement.Ledger.Posting do
 
   use Ecto.Schema
 
-  alias Denouement.Ledger.{Account, JournalEntry}
+  alias Denouement.Ledger.Account
+  alias Denouement.Ledger.JournalEntry
 
   schema "postings" do
     belongs_to :journal_entry, JournalEntry

@@ -10,9 +10,11 @@ defmodule Denouement.ChaosTest do
 
   use Denouement.DataCase, async: false
 
+  alias Denouement.Chaos
+  alias Denouement.Invariants
   alias Denouement.Ledger.JournalEntry
   alias Denouement.Saga.Worker
-  alias Denouement.{Chaos, Invariants, Trades}
+  alias Denouement.Trades
 
   setup do
     Chaos.reset()

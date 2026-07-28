@@ -9,7 +9,9 @@ defmodule Denouement.Steps.NotifyTransferAgent do
 
   @behaviour Denouement.Step
 
-  alias Denouement.{ExternalService, Idempotency, Trade}
+  alias Denouement.ExternalService
+  alias Denouement.Idempotency
+  alias Denouement.Trade
 
   @step "notify_transfer_agent"
 

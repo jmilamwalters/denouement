@@ -13,8 +13,12 @@ defmodule Denouement.Invariants.Reconciliation do
 
   import Ecto.Query
 
-  alias Denouement.Ledger.{Account, JournalEntry, Posting}
-  alias Denouement.{Repo, Steps, Trade}
+  alias Denouement.Ledger.Account
+  alias Denouement.Ledger.JournalEntry
+  alias Denouement.Ledger.Posting
+  alias Denouement.Repo
+  alias Denouement.Steps
+  alias Denouement.Trade
 
   @zero Decimal.new(0)
 

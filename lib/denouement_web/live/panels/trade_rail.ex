@@ -9,7 +9,8 @@ defmodule DenouementWeb.Panels.TradeRail do
 
   use DenouementWeb, :html
 
-  alias Denouement.{Steps, Trade}
+  alias Denouement.Steps
+  alias Denouement.Trade
   alias DenouementWeb.Panels
 
   attr :trades, :list, required: true

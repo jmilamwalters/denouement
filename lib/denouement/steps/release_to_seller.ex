@@ -9,7 +9,10 @@ defmodule Denouement.Steps.ReleaseToSeller do
 
   @behaviour Denouement.Step
 
-  alias Denouement.{ExternalService, Idempotency, Ledger, Trade}
+  alias Denouement.ExternalService
+  alias Denouement.Idempotency
+  alias Denouement.Ledger
+  alias Denouement.Trade
 
   @step "release_to_seller"
 

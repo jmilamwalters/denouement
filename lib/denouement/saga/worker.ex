@@ -13,8 +13,11 @@ defmodule Denouement.Saga.Worker do
 
   use Oban.Worker, queue: :saga, max_attempts: 5
 
+  alias Denouement.Events
+  alias Denouement.Saga
   alias Denouement.Saga.State
-  alias Denouement.{Events, Saga, Steps, Trades}
+  alias Denouement.Steps
+  alias Denouement.Trades
 
   def enqueue(trade_id) do
     %{trade_id: trade_id} |> new() |> Oban.insert()

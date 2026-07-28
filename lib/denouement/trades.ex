@@ -7,7 +7,8 @@ defmodule Denouement.Trades do
   import Ecto.Query
 
   alias Denouement.Ledger.Account
-  alias Denouement.{Repo, Trade}
+  alias Denouement.Repo
+  alias Denouement.Trade
 
   @doc """
   Creates a trade and records the buyer wiring in the consideration.

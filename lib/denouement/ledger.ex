@@ -11,7 +11,9 @@ defmodule Denouement.Ledger do
 
   import Ecto.Query
 
-  alias Denouement.Ledger.{Account, JournalEntry, Posting}
+  alias Denouement.Ledger.Account
+  alias Denouement.Ledger.JournalEntry
+  alias Denouement.Ledger.Posting
   alias Denouement.Repo
 
   @typedoc "One leg: an account name and a signed amount. Positive in, negative out."

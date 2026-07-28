@@ -8,9 +8,13 @@ defmodule Denouement.IdempotencyTest do
 
   use Denouement.DataCase, async: false
 
+  alias Denouement.Chaos
+  alias Denouement.Demo
+  alias Denouement.Idempotency
+  alias Denouement.Invariants
   alias Denouement.Ledger.JournalEntry
   alias Denouement.Saga.Worker
-  alias Denouement.{Chaos, Demo, Idempotency, Invariants, Trades}
+  alias Denouement.Trades
 
   setup do
     Chaos.reset()

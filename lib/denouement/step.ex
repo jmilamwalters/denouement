@@ -7,7 +7,8 @@ defmodule Denouement.Step do
   different, and worse, artifact than one designed alongside the do.
   """
 
-  alias Denouement.{Ledger, Trade}
+  alias Denouement.Ledger
+  alias Denouement.Trade
 
   @doc "Performs the step's outward effect, then posts its ledger entry, if any."
   @callback commit(Trade.t()) :: :ok | {:error, term}

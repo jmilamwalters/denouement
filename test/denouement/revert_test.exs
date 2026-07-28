@@ -9,8 +9,12 @@ defmodule Denouement.RevertTest do
 
   use Denouement.DataCase, async: false
 
+  alias Denouement.Chaos
+  alias Denouement.Invariants
+  alias Denouement.Ledger
   alias Denouement.Saga.Worker
-  alias Denouement.{Chaos, Invariants, Ledger, Trade, Trades}
+  alias Denouement.Trade
+  alias Denouement.Trades
 
   setup do
     Chaos.reset()

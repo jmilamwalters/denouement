@@ -9,7 +9,10 @@ defmodule Denouement.InvariantsTest do
 
   use Denouement.DataCase, async: false
 
-  alias Denouement.{Invariants, Ledger, Steps, Trades}
+  alias Denouement.Invariants
+  alias Denouement.Ledger
+  alias Denouement.Steps
+  alias Denouement.Trades
 
   describe "a duplicate journal entry" do
     setup do

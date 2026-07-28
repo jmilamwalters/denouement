@@ -14,7 +14,12 @@ defmodule DenouementWeb.SettlementLive do
   import DenouementWeb.Panels.Toolbar, only: [toolbar: 1]
   import DenouementWeb.Panels.TradeRail, only: [trade_rail: 1]
 
-  alias Denouement.{Chaos, Demo, Events, Invariants, Ledger, Trades}
+  alias Denouement.Chaos
+  alias Denouement.Demo
+  alias Denouement.Events
+  alias Denouement.Invariants
+  alias Denouement.Ledger
+  alias Denouement.Trades
 
   @impl true
   def mount(_params, _session, socket) do

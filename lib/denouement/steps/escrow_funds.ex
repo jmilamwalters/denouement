@@ -8,7 +8,11 @@ defmodule Denouement.Steps.EscrowFunds do
 
   @behaviour Denouement.Step
 
-  alias Denouement.{Chaos, ExternalService, Idempotency, Ledger, Trade}
+  alias Denouement.Chaos
+  alias Denouement.ExternalService
+  alias Denouement.Idempotency
+  alias Denouement.Ledger
+  alias Denouement.Trade
 
   @step "escrow_funds"
 

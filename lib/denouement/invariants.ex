@@ -11,7 +11,9 @@ defmodule Denouement.Invariants do
 
   alias Denouement.Invariants.Reconciliation
   alias Denouement.Ledger
-  alias Denouement.Ledger.{Account, JournalEntry, Posting}
+  alias Denouement.Ledger.Account
+  alias Denouement.Ledger.JournalEntry
+  alias Denouement.Ledger.Posting
   alias Denouement.Repo
 
   @zero Decimal.new(0)

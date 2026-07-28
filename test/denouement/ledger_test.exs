@@ -2,8 +2,10 @@ defmodule Denouement.LedgerTest do
   use Denouement.DataCase, async: false
 
   alias Denouement.Ledger
-  alias Denouement.Ledger.{JournalEntry, Posting}
-  alias Denouement.{Steps, Trades}
+  alias Denouement.Ledger.JournalEntry
+  alias Denouement.Ledger.Posting
+  alias Denouement.Steps
+  alias Denouement.Trades
 
   setup do
     trade =
