@@ -1,0 +1,22 @@
+Reintroducing the unsafe idempotency key (attempt number folded into the key)
+and re-running the property test. StreamData shrinks the failure to a single
+event.
+
+    $ mix test test/denouement/invariants_property_test.exs
+
+    1) property no interleaving of crashes, redeliveries and rejections
+       breaks the ledger (Denouement.InvariantsPropertyTest)
+
+       Failed with generated values (after 1 successful run):
+
+           * Clause:    events <- list_of(event(), min_length: 1, max_length: 5)
+             Generated: [:replay_webhook]
+
+       i3 (No account below its floor) failed after :replay_webhook
+       sequence: [:replay_webhook]
+       detail:   escrow at -3750.00, floor 0.00
+
+One redelivered webhook. The platform released money it was no longer holding.
+
+I1 and I2 stayed green throughout: the duplicate entry is perfectly balanced and
+creates no money. Conservation cannot see this bug.
