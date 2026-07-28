@@ -17,7 +17,7 @@ defmodule DenouementWeb.Router do
   scope "/", DenouementWeb do
     pipe_through :browser
 
-    # The screen arrives in a later commit.
+    live "/", SettlementLive
   end
 
   # Other scopes may use custom stacks.
