@@ -13,7 +13,8 @@ defmodule DenouementWeb.Panels.Toolbar do
         Denouement
       </h1>
 
-      <.control event="queue_trades" label="Queue 20 trades" />
+      <.control event="queue_trades" label="Queue 1 trade" value={1} />
+      <.control event="queue_trades" label="Queue 20 trades" value={20} />
       <.control event="kill_worker" label="Kill worker mid-step" />
       <.control event="replay_webhook" label="Replay last webhook" />
       <.control event="transfer_agent_timeout" label="Transfer agent timeout" />
@@ -30,10 +31,15 @@ defmodule DenouementWeb.Panels.Toolbar do
 
   attr :event, :string, required: true
   attr :label, :string, required: true
+  attr :value, :any, default: nil
 
   defp control(assigns) do
     ~H"""
-    <button phx-click={@event} class={"#{base()} border-slate-600 hover:bg-slate-800"}>
+    <button
+      phx-click={@event}
+      phx-value-count={@value}
+      class={"#{base()} border-slate-600 hover:bg-slate-800"}
+    >
       {@label}
     </button>
     """

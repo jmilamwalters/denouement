@@ -26,8 +26,8 @@ defmodule DenouementWeb.SettlementLive do
   def handle_info(:trades_changed, socket), do: {:noreply, load(socket)}
 
   @impl true
-  def handle_event("queue_trades", _params, socket) do
-    Demo.queue(20)
+  def handle_event("queue_trades", %{"count" => count}, socket) do
+    Demo.queue(String.to_integer(count))
     {:noreply, load(socket)}
   end
 
