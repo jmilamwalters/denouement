@@ -13,6 +13,12 @@ part that matters more: the instrumentation that proves the saga stayed correct.
 
 ---
 
+## Screen recording
+
+<img width="1713" height="1019" alt="denouement_demonstration" src="https://github.com/user-attachments/assets/6408c78f-f966-4804-a2d2-749b4c82496e" />
+
+---
+
 ## The thesis
 
 Most engineers reach for one invariant: **Σ debits = Σ credits**. It is the first one everybody
