@@ -14,11 +14,11 @@ defmodule DenouementWeb.Panels.Toolbar do
       </h1>
 
       <.control event="queue_trades" label="Queue 1 trade" value={1} />
-      <.control event="queue_trades" label="Queue 20 trades" value={20} />
+      <%!-- <.control event="queue_trades" label="Queue 20 trades" value={20} /> --%>
       <.control event="kill_worker" label="Kill worker mid-step" />
-      <.control event="replay_webhook" label="Replay last webhook" />
-      <.control event="transfer_agent_timeout" label="Transfer agent timeout" />
+      <.control event="replay_webhook" label="Duplicate escrow webhook" />
       <.control event="rofr_rejection" label="Trigger ROFR rejection" />
+      <.control event="transfer_agent_timeout" label="Transfer agent timeout" />
 
       <button phx-click="toggle_guard" class={"#{base()} #{guard_class(@guard_disabled)}"}>
         {if @guard_disabled, do: "⚠ Idempotency guard: OFF", else: "Idempotency guard: ON"}

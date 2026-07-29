@@ -18,7 +18,10 @@ defmodule DenouementWeb.Panels.TradeRail do
   def trade_rail(assigns) do
     ~H"""
     <section class="flex min-h-0 flex-col rounded-lg border border-slate-800 bg-slate-900/40">
-      <Panels.heading title="Trades" subtitle="six steps, left to right" />
+      <Panels.heading
+        title="Trades"
+        subtitle="Escrow funds → Execute documents → ROFR waiver → Notify transfer agent → Release to seller → Settle"
+      />
       <div class="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-3">
         <div :for={trade <- @trades} class={row_class(trade)}>
           <div class="flex items-baseline justify-between text-xs">

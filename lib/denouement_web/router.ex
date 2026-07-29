@@ -43,7 +43,7 @@ defmodule DenouementWeb.Router do
       # The saga runner, seen from underneath: six jobs per trade, every attempt
       # and every discard. Nothing prunes `oban_jobs`, so this is the whole
       # history, not a window onto the last few minutes.
-      oban_dashboard "/oban"
+      oban_dashboard("/oban")
     end
   end
 end

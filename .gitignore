@@ -35,3 +35,5 @@ denouement-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# Ignore local demo notes.
+DEMO.md
