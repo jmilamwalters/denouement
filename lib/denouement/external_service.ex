@@ -15,10 +15,10 @@ defmodule Denouement.ExternalService do
   alias Denouement.Chaos
 
   @latency %{
-    bank: 120..320,
-    esign: 80..200,
-    issuer: 150..400,
-    transfer_agent: 200..500
+    bank: 320..500,
+    esign: 200..400,
+    issuer: 400..600,
+    transfer_agent: 320..500
   }
 
   @doc "Calls a service with no fault armed against it."
